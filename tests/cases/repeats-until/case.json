@@ -30,5 +30,12 @@
       "a": "1",
       "m": 1
     }
+  ],
+  "stdout_contains": [
+    "median: m: 1.000",
+    "stddev: m: 0.894"
+  ],
+  "stdout_not_contains": [
+    "median: m: 2.000"
   ]
 }

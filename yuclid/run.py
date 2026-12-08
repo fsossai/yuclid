@@ -2371,21 +2371,6 @@ def run_point_trials(settings, data, execution, writer, entry, file_lock=None):
                 total=total,
             )
 
-        for metric_name, values in collected_metrics.items():
-            if len(values) > 1:
-                report(
-                    LogLevel.INFO,
-                    "median",
-                    metric_name,
-                    f"{pd.Series(values).median():.3f}",
-                )
-                report(
-                    LogLevel.INFO,
-                    "stddev",
-                    metric_name,
-                    f"{pd.Series(values).std():.3f}",
-                )
-
     if killed or trials.is_abandoned(entry["key"]):
         report(LogLevel.WARNING, point_to_string(point), "abandoned")
         progress.emit("point.killed", index=i, key=list(entry["key"]), scope="point")
@@ -2406,6 +2391,21 @@ def run_point_trials(settings, data, execution, writer, entry, file_lock=None):
         )
         plan.hold(entry)
     else:
+        for metric_name, values in entry["samples"].items():
+            if len(values) > 1:
+                samples = pd.Series(values)
+                report(
+                    LogLevel.INFO,
+                    "median",
+                    metric_name,
+                    f"{samples.median():.3f}",
+                )
+                report(
+                    LogLevel.INFO,
+                    "stddev",
+                    metric_name,
+                    f"{samples.std():.3f}",
+                )
         plan.finish(entry, "failed" if failed else "done")
 
 

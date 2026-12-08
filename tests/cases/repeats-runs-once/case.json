@@ -28,5 +28,9 @@
   ],
   "stdout_not_contains": [
     "printed"
+  ],
+  "stdout_contains": [
+    "median: m: 2.000",
+    "stddev: m: 1.000"
   ]
 }
