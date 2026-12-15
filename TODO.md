@@ -19,3 +19,4 @@
 - research: how yuclid compares to hyperfine
 - add: mechanism to export data into nested directories
 - add: option to split the result w.r.t. a set of dimensions
+- add: visualize two metrics in X-Y (useful for pareto frontier)
