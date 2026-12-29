@@ -19,7 +19,7 @@ yaml = ["pyyaml"]
 packages = ["yuclid"]
 
 [tool.setuptools.package-data]
-yuclid = ["web/*", "agent_skills/*/*", "agent_skills/*/**/*"]
+yuclid = ["web/*"]
 
 [tool.setuptools.dynamic]
 version = { attr = "yuclid.__version__" }

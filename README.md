@@ -82,11 +82,6 @@ yuclid plot results.jsonl -x threads -z compiler -y seconds -A
 
 ![Seconds by thread count and compiler, stepping through schedule and image size](https://raw.githubusercontent.com/fsossai/yuclid/master/examples/mandelbrot/bars.gif)
 
-### Agent integration
-
-- **`yuclid skills`** installs or uninstalls Yuclid's configuration and plotting
-  skills for Codex, Claude, or a custom Agent Skills directory.
-
 Run `yuclid <command> --help` for the complete options of any subcommand.
 
 ## Configuration
@@ -95,18 +90,17 @@ See [Configuration](docs/configuration.md).
 
 ## Skills
 
-Yuclid includes skills for agents that support the Agent Skills format. A few
-examples of how to install them:
+Install both skills with the GitHub CLI (`gh`). Choose the command for your agent or a custom directory.
 
 ```sh
-yuclid skills install --agent codex                 # Codex, user-wide
-yuclid skills install --agent claude                # Claude, user-wide
-yuclid skills install --directory .agents/skills    # custom or project directory
+gh skill install fsossai/yuclid --all --agent codex --scope user
+gh skill install fsossai/yuclid --all --agent claude-code --scope user
+gh skill install fsossai/yuclid --all --dir .agents/skills
 ```
 
-- **[`yuclid-config`](yuclid/agent_skills/yuclid-config/SKILL.md)** writes and fixes a configuration: the space, the trials,
+- **[`yuclid-config`](skills/yuclid-config/SKILL.md)** writes and fixes a configuration: the space, the trials,
   and the commands that extract metrics from their output.
-- **[`yuclid-plot`](yuclid/agent_skills/yuclid-plot/SKILL.md)** reads a result file, suggests useful views, and produces
+- **[`yuclid-plot`](skills/yuclid-plot/SKILL.md)** reads a result file, suggests useful views, and produces
   ready-to-run `yuclid plot`, `tplot`, and `stats` commands.
 
 
